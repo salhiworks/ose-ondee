@@ -60,7 +60,7 @@ export function Header({ onBag }: { onBag: () => void }) {
     <a className="skip" href="#main">Skip to the page</a>
     <header className="top" {...sectionProps('header')}>
       <button type="button" className="m" aria-haspopup="dialog" onClick={() => menu.current?.showModal()}>Menu</button>
-      <Link href="/" className="wm" aria-label={`${info.storeName}, home`}>{info.storeName}</Link>
+      <Link href="/" className={`wm${info.storeName.length > 14 ? ' long' : info.storeName.length > 7 ? ' mid' : ''}`} aria-label={`${info.storeName}, home`}>{info.storeName}</Link>
       <nav aria-label="Main">{items}</nav>
       {mode === 'demo' ? <a className="owner" href="/admin/">Demo: owner's side</a> : null}
       <a className="bagb" href="/cart" onClick={(e) => { if (path !== '/cart' && path !== '/checkout' && !e.metaKey && !e.ctrlKey) { e.preventDefault(); onBag(); } }}>Bag<b key={n}>{n}<i className="sr"> {n === 1 ? 'item' : 'items'}</i></b></a>
